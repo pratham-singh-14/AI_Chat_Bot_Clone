@@ -6,6 +6,7 @@ import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.image.ImageModel;
 import org.springframework.ai.image.ImagePrompt;
 import org.springframework.ai.image.ImageResponse;
+
 import org.springframework.ai.openai.OpenAiAudioSpeechModel;
 import org.springframework.ai.openai.OpenAiAudioTranscriptionModel;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +34,7 @@ public class OpenAiService {
     @Value("${spring.ai.openai.embedding.options.model:text-embedding-3-small}")
     private String embeddingModelName;
 
-    @Value("${spring.ai.openai.image.options.model:dall-e-3}")
+    @Value("${spring.ai.openai.image.options.model:gpt-image-2.5-sunburst}")
     private String imageModelName;
 
     public OpenAiService(
@@ -74,7 +75,17 @@ public class OpenAiService {
             throw new IllegalStateException("OpenAI ImageModel is not configured");
         }
         ImageResponse response = imageModel.call(new ImagePrompt(prompt));
-        return response.getResult().getOutput().getUrl();
+        if (response != null && response.getResult() != null && response.getResult().getOutput() != null) {
+            String url = response.getResult().getOutput().getUrl();
+            if (url != null && !url.isBlank()) {
+                return url;
+            }
+            String b64 = response.getResult().getOutput().getB64Json();
+            if (b64 != null && !b64.isBlank()) {
+                return "data:image/png;base64," + b64;
+            }
+        }
+        return null;
     }
 
     public String transcribe(byte[] audioBytes, String filename) {

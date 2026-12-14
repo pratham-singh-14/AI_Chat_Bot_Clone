@@ -18,6 +18,7 @@ data/pdfs/
 data/vectors/
 
 # Flutter / Dart build outputs
+flutter_app/
 .dart_tool/
 **/.dart_tool/
 .pub-cache/

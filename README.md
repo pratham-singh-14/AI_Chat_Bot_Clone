@@ -29,13 +29,22 @@ The platform is engineered with two primary paradigms:
 
 ---
 
+## 📱 Download Android APK
+
+Want to test the app directly on an Android device? Download and install the pre-built release APK:
+
+- **[⬇️ Download ChatBot.apk (v1.0 - Release)](https://github.com/pratham-singh-14/AI_Chat_Bot_Clone/raw/pratham-code/releases/ChatBot.apk)** *(54 MB)*
+- Or browse in repo: [`releases/ChatBot.apk`](releases/ChatBot.apk)
+
+---
+
 ## 📱 Mobile App UI Showcase
 
 <div align="center">
 
 | 1. Multimodal Chat (Vision, DALL-E, Voice) | 2. PDF-RAG Knowledge Base (Isolated Multi-Select) |
 | :---: | :---: |
-| <img src="flutter_app/screenshots/1_multimodal_chat_screen.jpg" width="380" alt="Multimodal Chat Screen"/> | <img src="flutter_app/screenshots/2_pdf_rag_screen.jpg" width="380" alt="PDF RAG Screen"/> |
+| <img src="screenshots/1_multimodal_chat_screen.jpg" width="380" alt="Multimodal Chat Screen"/> | <img src="screenshots/2_pdf_rag_screen.jpg" width="380" alt="PDF RAG Screen"/> |
 | *Structured markdown responses, DALL-E image generation & interactive audio waveform player* | *Document vector indexing, multi-document selection & page citation chips* |
 
 </div>

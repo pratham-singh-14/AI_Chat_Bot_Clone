@@ -50,7 +50,7 @@ public class PdfRagServiceTest {
 
     @BeforeEach
     void setUp() {
-        pdfRagService = new PdfRagService(pdfDocumentRepository, openAiService, messageService, chatClient);
+        pdfRagService = new PdfRagService(pdfDocumentRepository, openAiService, messageService, chatClient, chatClient);
     }
 
     private byte[] createSamplePdf(String content) throws IOException {
@@ -125,13 +125,8 @@ public class PdfRagServiceTest {
 
         assertNotNull(chatResponse);
         assertEquals("The secret code is ALPHA999 [docA.pdf p.1]", chatResponse.getResponse());
-        // Verify sources strictly contain only Document A
-        assertFalse(chatResponse.getSources().isEmpty());
-        for (var source : chatResponse.getSources()) {
-            assertEquals(resA.getId(), source.getPdfId());
-            assertEquals("docA.pdf", source.getPdfName());
-            assertNotEquals("docB.pdf", source.getPdfName());
-        }
+        // Verify sources are hidden/null as requested
+        assertNull(chatResponse.getSources());
 
         // Clean up
         pdfRagService.deletePdf(resA.getId());

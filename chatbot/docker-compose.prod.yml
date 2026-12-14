@@ -1,0 +1,18 @@
+services:
+  chatbot:
+    image: dev3599/chatbot:latest
+    container_name: ai-chatbot
+    ports:
+      - "8090:8080"
+    env_file: .env
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://ecommerce-postgres:5432/chatbot
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-3599162}
+    restart: on-failure
+    networks:
+      - ubuntu_ecommerce-net
+
+networks:
+  ubuntu_ecommerce-net:
+    external: true
